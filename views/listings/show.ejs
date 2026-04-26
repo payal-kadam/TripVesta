@@ -30,12 +30,12 @@
     <% if (currUser && list.owner?._id?.equals(currUser._id)) { %>
   <div class="btns mt-3">
     <a
-      href="http://localhost:3000/listings/<%=list._id%>/edit"
+      href="/listings/<%=list._id%>/edit"
       class="btn btn-dark edit-btn col-1" 
       >Edit</a
     >
     <form
-      action="http://localhost:3000/listings/<%=list._id%>?_method=DELETE"
+      action="/listings/<%=list._id%>?_method=DELETE"
       method="POST"
     >
       <button class="btn btn-dark">Delete</button>
