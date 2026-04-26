@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>TripVesta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+  background-image: url("/images/hero.jpg"); /* your image */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* DARK OVERLAY */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* CONTENT */
+.content {
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+/* TITLE */
+.content h1 {
+  font-size: 70px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+/* TAGLINE (CURSIVE) */
+.tagline {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: #d32a2a;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff3d00;
+}
+</style>
+<body>
+
+  <div class="hero">
+    <div class="overlay"></div>
+
+    <div class="content">
+      <h1>TripVesta</h1>
+
+      <p class="tagline">
+        Discover places that inspire you
+      </p>
+
+      <a href="/listings" class="btn">Explore Now</a>
+    </div>
+  </div>
+
+ 
+</body>
+</html>

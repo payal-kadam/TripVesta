@@ -1,0 +1,193 @@
+<% layout("/layouts/boilerplate") -%>
+
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3><b><%= list.title%></b></h3>
+
+    <div class="card listing-card">
+  <img src="<%= list.image.url %>" class="card-img-top show-img" alt="listing image" />
+  
+  <div class="card-body">
+    <p class="card-text">
+      Owned By: <i><%= list.owner?.username || "Unknown" %></i>
+    </p>
+
+    <p class="card-text">
+      <%= list.description %>
+    </p>
+
+    <p class="card-text">
+      &#x20B9; <%= list.price.toLocaleString("en-IN") %>
+    </p>
+
+    <p class="card-text">
+      <%= list.location %>
+    </p>
+  </div>
+</div>
+  </div>
+    <% if (currUser && list.owner?._id?.equals(currUser._id)) { %>
+  <div class="btns mt-3">
+    <a
+      href="http://localhost:3000/listings/<%=list._id%>/edit"
+      class="btn btn-dark edit-btn col-1" 
+      >Edit</a
+    >
+    <form
+      action="http://localhost:3000/listings/<%=list._id%>?_method=DELETE"
+      method="POST"
+    >
+      <button class="btn btn-dark">Delete</button>
+    </form>
+  </div>
+<%}%>
+  
+  <div class="col-8 offset-2 mb-3 mt-3">
+    <hr>
+    <% if(currUser ){%>
+    <button class="btn btn btn-danger" data-bs-toggle="modal" data-bs-target="#reviewModal">
+       <i class="fa fa-comment"></i> Leave a Review
+    </button>
+    <%}%>
+  </div>
+  <% if(list.reviews.length >0){%>
+  
+<div class="row offset-2">
+<p><b>All Reviews</b></p>
+   <% for (review of list.reviews){%>
+      
+  
+    <div class="card col-4 ms-3 mb-3 shadow-sm rounded-4 border-0">
+  <div class="card-body">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-2">
+
+      <div class="d-flex align-items-center gap-2">
+        <!-- Avatar -->
+        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+             style="width:40px; height:40px;">
+          <%= review.author.username[0].toUpperCase() %>
+        </div>
+
+        <div>
+          <div class="fw-bold">@<%= review.author.username %></div>
+          <small class="text-muted"><%= review.createdAt.toDateString()%></small>
+        </div>
+      </div>
+
+      <!-- Verified -->
+      <span class="badge bg-success-subtle text-success border border-success">
+        ✔ Verified
+      </span>
+
+    </div>
+
+    <!-- Rating -->
+    <div class="d-flex align-items-center mb-2">
+      <div class="text-warning me-2">
+        <% for(let i=1;i<=5;i++){ %>
+          <i class="fa<%= i <= review.rating ? 's' : 'r' %> fa-star"></i>
+        <% } %>
+      </div>
+
+      <span class="badge bg-light text-dark border">
+        <%= review.rating.toFixed(1) %>
+      </span>
+    </div>
+
+    <!-- Comment -->
+    <p class="card-text text-secondary">
+      <%= review.comment %>
+    </p>
+
+    <!-- Footer Actions -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+
+      <small class="text-muted">
+        👍 Helpful (3)
+      </small>
+
+      <form action="/listings/<%=list._id%>/reviews/<%=review._id%>?_method=DELETE"
+            method="POST">
+        <button class="btn btn-sm btn-light text-danger border-0">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+</div>
+    <% }%>
+    
+    </div>
+    <%}%>
+  </div>
+ 
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Leave a Review</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+     
+      <div class="modal-body">
+
+        <form action="/listings/<%= list._id %>/reviews" method="POST">
+
+          <!-- Rating -->
+            <!-- <div>
+        <label for="rating" class="form-label">Rating</label>
+        <input type="range" min ="1" max="5"  name="review[rating]" class="form-range "> 
+      </div> -->
+
+      <div class="mb-3 mt-3">
+          <label for="rating" class="form-label">Rating</label>
+
+       <fieldset class="starability-slot">
+       
+
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating."/>
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset> 
+
+ </div> 
+
+          <!-- Comment -->
+          <div class="mb-3">
+            <label class="form-label">Comment</label>
+            <textarea name="review[comment]" class="form-control" rows="4" required></textarea>
+          </div>
+
+          <button class="btn btn-dark">Submit</button>
+
+        </form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col-8 offset-2 mt-4">
+  <h5>Location on Map</h5>
+  <div id="map" 
+   data-coords='<%- JSON.stringify(list.geometry?.coordinates || []) %>' 
+   data-location="<%= list.location %>"
+   style="height: 400px; width: 100%; border-radius: 10px;"></div>
+</div>
+
+<script src="/js/map.js"></script>
